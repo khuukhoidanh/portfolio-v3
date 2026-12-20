@@ -6,185 +6,319 @@
 <link rel="icon" type="image/svg+xml" href="img/icon.svg">
 <title>Danh — Frontend Developer & UI-Minded Builder</title>
 <meta name="description" content="Frontend Developer & UI-Minded Builder @ Althea Room. Multimedia Design student in Taiwan crafting clean interfaces and AI-powered products.">
-<style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  :root{--bg:#070812;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--text:#f5f5fa;--muted:#a7a7bd;--violet:#7c3aed;--cyan:#06b6d4;--pink:#ec4899}
-  html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
-  body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(110px);z-index:-1;opacity:.55}
-  body::before{width:520px;height:520px;background:var(--violet);top:-180px;left:-140px}
-  body::after{width:460px;height:460px;background:var(--cyan);bottom:-200px;right:-140px;opacity:.35}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-  nav{position:sticky;top:14px;z-index:50;margin:14px auto 0;max-width:1120px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(10,10,24,.72);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:18px}
-  .logo{font-weight:800;letter-spacing:.2px}.logo span{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .navlinks{display:flex;gap:20px;font-size:14px;color:var(--muted)}
-  .navlinks a:hover{color:#fff}
-  .qr{padding:8px 14px;border-radius:999px;background:linear-gradient(90deg,var(--violet),var(--cyan));font-weight:700;font-size:13px;color:#fff}
-  @media(max-width:720px){.navlinks{display:none}}
-  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding:84px 0 64px}
-  @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:52px}}
-  .badge{display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;color:var(--muted)}
-  .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:pulse 2s infinite}
-  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-  h1{font-size:clamp(44px,7vw,76px);line-height:1.04;margin:20px 0 10px;letter-spacing:-1.5px}
-  h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .role{font-size:clamp(19px,3vw,27px);font-weight:700}
-  .typing{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--cyan);min-height:28px;margin:12px 0 6px;font-size:16px}
-  .typing::after{content:"▌";animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
-  .sub{color:var(--muted);max-width:560px}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-  .btn{padding:12px 20px;border-radius:14px;font-weight:700;border:1px solid var(--line);background:var(--card);transition:.25s}
-  .btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.35)}
-  .btn.primary{background:linear-gradient(90deg,var(--violet),var(--cyan));border:none;color:#fff;box-shadow:0 12px 32px rgba(124,58,237,.4)}
-  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
-  .chip{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:13px}
-  .portrait{position:relative}
-  .portrait::before{content:"";position:absolute;inset:-14px;border-radius:34px;background:linear-gradient(135deg,var(--cyan),var(--violet),var(--pink));opacity:.85;z-index:-1;filter:blur(2px)}
-  .portrait img{width:100%;display:block;border-radius:28px;background:#101022;border:1px solid var(--line)}
-  .float{position:absolute;padding:10px 14px;border-radius:14px;background:rgba(12,12,28,.88);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:13px;font-weight:700;box-shadow:0 16px 40px rgba(0,0,0,.45);animation:floaty 5s ease-in-out infinite}
-  .float.a{top:18px;left:-16px}.float.b{bottom:22px;right:-12px;animation-delay:1.4s}
-  @keyframes floaty{50%{transform:translateY(-9px)}}
-  section{padding:56px 0}
-  .kicker{font-family:ui-monospace,monospace;color:var(--cyan);font-size:13px;letter-spacing:2px;text-transform:uppercase}
-  h2{font-size:clamp(30px,4.5vw,44px);letter-spacing:-.8px;margin:8px 0 14px}
-  .lead{color:var(--muted);max-width:720px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:30px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;transition:.3s;position:relative;overflow:hidden}
-  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));opacity:0;transition:.3s}
-  .card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.3)}
-  .card:hover::before{opacity:1}
-  .icon{font-size:34px;margin-bottom:14px}
-  .card h3{margin-bottom:8px;font-size:19px}
-  .card p{color:var(--muted);font-size:15px}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  .tag{font-size:12px;padding:5px 11px;border-radius:999px;background:rgba(124,58,237,.18);border:1px solid rgba(124,58,237,.45)}
-  .work{background:linear-gradient(135deg,rgba(124,58,237,.22),rgba(6,182,212,.14));border:1px solid rgba(124,58,237,.45);border-radius:28px;padding:38px}
-  .work ul{list-style:none;margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-  .work li{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:16px;padding:15px 17px;font-size:15px}
-  .about{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
-  @media(max-width:760px){.about{grid-template-columns:1fr}}
-  .quote{font-size:17px}
-  .quote img{width:100%;border-radius:18px;margin-top:16px;display:block}
-  .socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-  .social{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-weight:700;transition:.25s}
-  .social:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.35)}
-  .social img{width:22px;height:22px}
-  footer{padding:36px 0 48px;text-align:center;color:var(--muted);border-top:1px solid var(--line);margin-top:30px}
-  .reveal{opacity:0;transform:translateY(26px);transition:.7s ease}
-  .reveal.show{opacity:1;transform:none}
-</style>
+<meta name="theme-color" content="#08080c">
+<link rel="stylesheet" href="css/main.css">
+<script>
+  document.documentElement.classList.add('js');
+  // Always open at the top: no scroll restore on reload, no jumping to #section links
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+</script>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <a class="logo" href="#top">✨ Khuu<span>KhoiDanh</span></a>
-    <div class="navlinks">
-      <a href="#aboutme">🙋 About</a>
-      <a href="#work">💼 Current Work</a>
-      <a href="#whaticando">🚀 What I Can Do</a>
-      <a href="#contact">📬 Contact</a>
-    </div>
-    <a class="qr" href="qr.html">📱 QR CODE</a>
-  </nav>
 
-  <header class="hero" id="top">
-    <div>
-      <span class="badge"><span class="dot"></span> 🇻🇳 Vietnam → 🇹🇼 Taiwan · Multimedia Design Student</span>
-      <h1>Hi, I'm <span class="grad">Danh</span> 👋</h1>
-      <p class="role">💻 Frontend Developer &amp; UI-Minded Builder @ Althea Room</p>
-      <p class="typing" id="typing"></p>
-      <p class="sub">🎨 Crafting clean interfaces and AI-powered products — turning design ideas into real web &amp; Android experiences, one iteration at a time.</p>
-      <div class="cta">
-        <a class="btn primary" href="#work">💼 My Current Work</a>
-        <a class="btn" href="https://github.com/khuukhoidanh" target="_blank" rel="noopener noreferrer">🐙 GitHub</a>
-        <a class="btn" href="#contact">📬 Contact Me</a>
-      </div>
-      <div class="chips">
-        <span class="chip">⚡ JavaScript</span><span class="chip">🌐 HTML</span><span class="chip">🎨 CSS</span>
-        <span class="chip">📱 Android</span><span class="chip">🤖 AI Tools</span><span class="chip">🧩 UI/UX</span>
-        <span class="chip">📸 Photography</span><span class="chip">🐙 GitHub</span>
-      </div>
-    </div>
-    <div class="portrait">
-      <img src="img/khuukhoidanh_portrait.svg" alt="Danh portrait">
-      <div class="float a">🚀 Vibe Coder</div>
-      <div class="float b">🎓 Multimedia Design</div>
-    </div>
-  </header>
-
-  <section id="aboutme" class="reveal">
-    <p class="kicker">// 01 · About</p>
-    <h2>🙋 About Me</h2>
-    <p class="lead">I'm Danh (Khưu Khởi Danh), a Vietnamese high school student studying Multimedia Design in Taiwan. Outside school, I work as a developer / vibe coder at Althea Room.</p>
-    <div class="about">
-      <div class="card quote">💡 “I'm passionate about turning creative ideas into digital experiences, and I'm always learning something new along the way.”
-        <img src="img/aboutme.png" alt="About Danh">
-      </div>
-      <div class="card quote">🛠️ “I work across front-end development, UI/UX design, and photography — capturing moments through my lens, then building clean, easy-to-use websites that feel simple and look professional.”
-        <div class="tags"><span class="tag">🇻🇳 From Vietnam</span><span class="tag">🇹🇼 Studying in Taiwan</span><span class="tag">🎓 Multimedia Design</span><span class="tag">🤖 AI-Assisted Workflow</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="work" class="reveal">
-    <div class="work">
-      <p class="kicker">// 02 · Current Work</p>
-      <h2>💼 Current Work — Althea Room</h2>
-      <p class="lead"><strong>Developer / Vibe Coder</strong> (outside school) — building and polishing product experiences across web and Android.</p>
-      <ul>
-        <li>🧑‍💻 Building web &amp; Android product experiences</li>
-        <li>🎨 Turning design ideas into clean, usable interfaces</li>
-        <li>🤖 AI-assisted workflows to prototype &amp; ship faster</li>
-        <li>🔧 Learning how frontend, backend &amp; product connect</li>
-      </ul>
-      <div class="cta"><a class="btn primary" href="https://github.com/Althea-Room" target="_blank" rel="noopener noreferrer">🏠 Althea Room on GitHub</a></div>
-    </div>
-  </section>
-
-  <section id="whaticando" class="reveal">
-    <p class="kicker">// 03 · Skills</p>
-    <h2>🚀 What I Can Do</h2>
-    <div class="grid">
-      <div class="card"><div class="icon">💻</div><h3>Front-End Development</h3>
-        <p>I build clean, responsive websites with HTML, CSS, and JavaScript — fast-loading pages that work smoothly on any screen.</p>
-        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Python</span></div></div>
-      <div class="card"><div class="icon">📱</div><h3>Android &amp; AI Products</h3>
-        <p>Exploring Android product experiences and AI-powered workflows — prototype fast, iterate faster, ship often.</p>
-        <div class="tags"><span class="tag">Android</span><span class="tag">AI Tools</span><span class="tag">Vibe Coding</span></div></div>
-      <div class="card"><div class="icon">🎨</div><h3>UI / UX Design</h3>
-        <p>Simple layouts that are easy to use and understand — starting from user needs, sketching in Figma, refining every detail.</p>
-        <div class="tags"><span class="tag">Figma</span><span class="tag">UI Design</span></div></div>
-      <div class="card"><div class="icon">📸</div><h3>Photography</h3>
-        <p>Capturing everyday moments and small details, then editing in Photoshop and Lightroom to bring out the mood.</p>
-        <div class="tags"><span class="tag">Photoshop</span><span class="tag">Lightroom</span></div></div>
-    </div>
-  </section>
-
-  <section id="contact" class="reveal">
-    <p class="kicker">// 04 · Contact</p>
-    <h2>📬 Connect With Me</h2>
-    <p class="lead">Design with intent. Build with momentum. ✨</p>
-    <div class="socials">
-      <a class="social" href="https://github.com/khuukhoidanh" target="_blank" rel="noopener noreferrer"><img src="img/github.svg" alt="">🐙 GitHub</a>
-      <a class="social" href="https://www.facebook.com/khuukhoidanh" target="_blank" rel="noopener noreferrer"><img src="img/facebook.svg" alt="">📘 Facebook</a>
-      <a class="social" href="https://www.instagram.com/_kuh.kdanh_" target="_blank" rel="noopener noreferrer"><img src="img/ig.svg" alt="">📷 Instagram</a>
-      <a class="social" href="https://www.locket.cam/khuukhoidanh" target="_blank" rel="noopener noreferrer"><img src="img/locket.svg" alt="">💛 Locket</a>
-      <a class="social" href="mailto:khuukhoidanh@gmail.com"><img src="img/gmail.svg" alt="">✉️ Gmail</a>
-    </div>
-  </section>
-
-  <footer>🎨 Design with intent · 🚀 Build with momentum<br>© Danh — Frontend Developer &amp; UI-Minded Builder @ Althea Room</footer>
+<!-- Preloader -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__count"><span id="loaderCount">0</span>%</span>
+  </div>
+  <div class="loader__bar"><span></span></div>
 </div>
-<script>
-  const lines=["Crafting clean interfaces ✨","Building AI-powered products 🤖","Vibe coding @ Althea Room 🚀","Multimedia Design student in Taiwan 🎓"];
-  const el=document.getElementById("typing");let li=0,ci=0,del=false;
-  function tick(){const s=lines[li];el.textContent=(del?s.slice(0,--ci):s.slice(0,++ci));
-    let t=del?38:72;if(!del&&ci===s.length){t=1500;del=true}else if(del&&ci===0){del=false;li=(li+1)%lines.length;t=350}
-    setTimeout(tick,t)}tick();
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")}),{threshold:.12});
-  document.querySelectorAll(".reveal").forEach(s=>io.observe(s));
-</script>
+
+<div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<!-- Navigation -->
+<header class="nav" id="nav">
+  <nav class="nav__links" aria-label="Main">
+    <span class="nav__pill" aria-hidden="true"></span>
+    <a href="#top">Home</a>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu__links" aria-label="Mobile">
+    <a href="#about"><span>01</span>About</a>
+    <a href="#work"><span>02</span>Work</a>
+    <a href="#skills"><span>03</span>Skills</a>
+    <a href="#contact"><span>04</span>Contact</a>
+  </nav>
+  <p class="menu__foot">khuukhoidanh@gmail.com</p>
+</div>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <p class="eyebrow" data-hero><span class="dot"></span> Vietnam → Taiwan · Multimedia Design Student</p>
+        <h1 class="hero__title">
+          <span class="line"><span class="line__in" data-split>Hi, I'm</span></span>
+          <span class="line"><span class="line__in"><em class="it outline" data-split>Danh.</em></span></span>
+        </h1>
+        <p class="hero__role" data-hero>
+          Frontend Developer &amp; UI-Minded Builder
+          <span class="rotator" aria-label="crafting interfaces, building AI products, vibe coding, shooting photos">
+            <span class="rotator__track">
+              <span>crafting clean interfaces</span>
+              <span>building AI-powered products</span>
+              <span>vibe coding @ Althea Room</span>
+              <span>capturing moments in photos</span>
+              <span>crafting clean interfaces</span>
+            </span>
+          </span>
+        </p>
+        <div class="hero__cta" data-hero>
+          <a class="btn btn--primary" href="#work" data-magnetic><span>See my work</span><i>↓</i></a>
+          <a class="btn" href="https://github.com/khuukhoidanh" target="_blank" rel="noopener noreferrer" data-magnetic><span>GitHub</span><i>↗</i></a>
+        </div>
+      </div>
+
+      <div class="hero__media">
+        <div class="portrait" data-color-reveal>
+          <div class="photo">
+            <img src="img/khuukhoidanh_portrait.svg" alt="Portrait of Danh" class="photo__img bw">
+            <img src="img/khuukhoidanh_portrait.svg" alt="" aria-hidden="true" class="photo__img color">
+          </div>
+        </div>
+        <div class="float float--a">Vibe Coder</div>
+        <div class="float float--b">Multimedia Design</div>
+        <div class="float float--c">Frontend Dev</div>
+        <div class="float float--d">UI / UX</div>
+        <div class="float float--e">Photographer</div>
+        <div class="float float--f">AI Builder</div>
+      </div>
+    </div>
+
+    <div class="container hero__bottom" data-hero>
+      <span>Currently @ Althea Room</span>
+      <span class="hero__scroll">Scroll <i></i></span>
+      <span>Based in Taiwan · <b id="clock">--:--</b></span>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" data-skew>
+      <div class="marquee__group">
+        <span>JavaScript</span><b>✦</b><span>HTML</span><b>✦</b><span>CSS</span><b>✦</b><span>Android</span><b>✦</b><span>AI Tools</span><b>✦</b><span>UI / UX</span><b>✦</b><span>Figma</span><b>✦</b><span>Photography</span><b>✦</b>
+      </div>
+      <div class="marquee__group">
+        <span>JavaScript</span><b>✦</b><span>HTML</span><b>✦</b><span>CSS</span><b>✦</b><span>Android</span><b>✦</b><span>AI Tools</span><b>✦</b><span>UI / UX</span><b>✦</b><span>Figma</span><b>✦</b><span>Photography</span><b>✦</b>
+      </div>
+    </div>
+  </div>
+  <!-- Marquee (outlined, opposite direction) -->
+  <div class="marquee marquee--alt" aria-hidden="true">
+    <div class="marquee__track" data-skew>
+      <div class="marquee__group">
+        <span>JavaScript</span><b>✦</b><span>HTML</span><b>✦</b><span>CSS</span><b>✦</b><span>Android</span><b>✦</b><span>AI Tools</span><b>✦</b><span>UI / UX</span><b>✦</b><span>Figma</span><b>✦</b><span>Photography</span><b>✦</b>
+      </div>
+      <div class="marquee__group">
+        <span>JavaScript</span><b>✦</b><span>HTML</span><b>✦</b><span>CSS</span><b>✦</b><span>Android</span><b>✦</b><span>AI Tools</span><b>✦</b><span>UI / UX</span><b>✦</b><span>Figma</span><b>✦</b><span>Photography</span><b>✦</b>
+      </div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="section about" id="about" data-theme="light">
+    <div class="container">
+
+      <header class="about__head">
+        <div class="about__label">
+          <p class="kicker" data-scramble>01 — About</p>
+        </div>
+        <h2 class="about__statement" data-words>
+          Design with intent. Build with momentum. I turn creative ideas into clean, simple digital experiences.
+        </h2>
+      </header>
+
+      <div class="about__body">
+        <div class="about__media">
+          <figure class="about__photo" data-color-reveal>
+            <div class="photo">
+              <img src="img/aboutme.png" alt="Danh" loading="lazy" class="photo__img bw">
+              <img src="img/aboutme.png" alt="" aria-hidden="true" loading="lazy" class="photo__img color">
+            </div>
+          </figure>
+          <figcaption class="about__caption"><span>Khưu Khởi Danh</span><span>Hover to see colour</span></figcaption>
+        </div>
+
+        <div class="about__content">
+          <div class="about__text">
+            <p class="about__lead" data-reveal>
+              I'm Danh, a Vietnamese high school student studying Multimedia Design in Taiwan. Outside school, I work as a developer and vibe coder at <strong>Althea Room</strong>.
+            </p>
+            <p data-reveal>
+              I work across front-end development, UI/UX design and photography: capturing moments through my lens, then building clean, easy-to-use websites that feel simple and look professional.
+            </p>
+          </div>
+
+          <blockquote class="about__quote" data-reveal>
+            <p>“I'm passionate about turning creative ideas into digital experiences, and I'm always learning something new along the way.”</p>
+          </blockquote>
+
+          <dl class="facts">
+            <div data-reveal><dt>From</dt><dd>Vietnam</dd></div>
+            <div data-reveal><dt>Based in</dt><dd>Taiwan</dd></div>
+            <div data-reveal><dt>Studying</dt><dd>Multimedia Design</dd></div>
+            <div data-reveal><dt>Currently</dt><dd>Developer @ Althea Room</dd></div>
+            <div data-reveal><dt>Workflow</dt><dd>AI-assisted</dd></div>
+          </dl>
+
+          <div class="about__cta" data-reveal>
+            <a class="btn btn--primary" href="#contact" data-magnetic><span>Get in touch</span><i>→</i></a>
+            <a class="btn" href="#work" data-magnetic><span>Current work</span><i>↓</i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section class="section work" id="work">
+    <div class="container">
+      <div class="work__card" data-cursor="Althea Room">
+        <div class="work__head">
+          <p class="kicker" data-scramble>02 — Current Work</p>
+          <span class="status"><span class="dot"></span> Active</span>
+        </div>
+        <h2 class="work__title"><span data-split>Althea</span> <em class="it" data-split>Room</em></h2>
+        <p class="work__role">Developer / Vibe Coder (outside school): building and polishing product experiences across web and Android.</p>
+        <ol class="work__list">
+          <li><span>01</span>Building web &amp; Android product experiences</li>
+          <li><span>02</span>Turning design ideas into clean, usable interfaces</li>
+          <li><span>03</span>AI-assisted workflows to prototype &amp; ship faster</li>
+          <li><span>04</span>Learning how frontend, backend &amp; product connect</li>
+        </ol>
+        <a class="btn btn--primary" href="https://althearoom.com" target="_blank" rel="noopener noreferrer" data-magnetic><span>Visit Althea Room</span><i>↗</i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section skills" id="skills">
+    <div class="container">
+      <header class="skills__head">
+        <div>
+          <p class="kicker" data-scramble>03 — Skills</p>
+          <h2 class="h2">What I <em class="it">can do</em><sup class="skills__count">(04)</sup></h2>
+        </div>
+        <p class="skills__intro" data-reveal>Four disciplines I combine to take an idea from a first sketch to a working product.</p>
+      </header>
+
+      <ol class="skill-list">
+        <li class="skill-row">
+          <span class="skill-row__no">01</span>
+          <div class="skill-row__title">
+            <span class="skill-row__icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect pathLength="1" x="2.5" y="4" width="19" height="16" rx="2.5"/>
+              <path pathLength="1" d="M2.5 8.5h19"/>
+              <path pathLength="1" d="M10 12l-2.75 2.5L10 17"/>
+              <path pathLength="1" d="M14 12l2.75 2.5L14 17"/>
+            </svg>
+            </span>
+            <h3>Front-End Development</h3>
+          </div>
+          <p class="skill-row__desc">I build clean, responsive websites with HTML, CSS and JavaScript: fast-loading pages that work smoothly on any screen.</p>
+          <ul class="skill-row__tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li></ul>
+        </li>
+        <li class="skill-row">
+          <span class="skill-row__no">02</span>
+          <div class="skill-row__title">
+            <span class="skill-row__icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect pathLength="1" x="5.5" y="2.5" width="13" height="19" rx="2.75"/>
+              <path pathLength="1" d="M10.25 18.5h3.5"/>
+              <path pathLength="1" d="M12 6.5l1.05 2.45 2.45 1.05-2.45 1.05L12 13.5l-1.05-2.45L8.5 10l2.45-1.05z"/>
+            </svg>
+            </span>
+            <h3>Android &amp; AI Products</h3>
+          </div>
+          <p class="skill-row__desc">Exploring Android product experiences and AI-powered workflows. Prototype fast, iterate faster, ship often.</p>
+          <ul class="skill-row__tags"><li>Android</li><li>AI Tools</li><li>Vibe Coding</li></ul>
+        </li>
+        <li class="skill-row">
+          <span class="skill-row__no">03</span>
+          <div class="skill-row__title">
+            <span class="skill-row__icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect pathLength="1" x="2.5" y="2.5" width="8" height="8" rx="1.5"/>
+              <rect pathLength="1" x="13.5" y="2.5" width="8" height="5" rx="1.5"/>
+              <rect pathLength="1" x="13.5" y="10.5" width="8" height="11" rx="1.5"/>
+              <rect pathLength="1" x="2.5" y="13.5" width="8" height="8" rx="1.5"/>
+            </svg>
+            </span>
+            <h3>UI / UX Design</h3>
+          </div>
+          <p class="skill-row__desc">Simple layouts that are easy to use and understand: starting from user needs, sketching in Figma, refining every detail.</p>
+          <ul class="skill-row__tags"><li>Figma</li><li>UI Design</li></ul>
+        </li>
+        <li class="skill-row">
+          <span class="skill-row__no">04</span>
+          <div class="skill-row__title">
+            <span class="skill-row__icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path pathLength="1" d="M2.5 8.75A2.25 2.25 0 0 1 4.75 6.5h2.1L8.5 4h7l1.65 2.5h2.1a2.25 2.25 0 0 1 2.25 2.25v9a2.25 2.25 0 0 1-2.25 2.25H4.75A2.25 2.25 0 0 1 2.5 17.75z"/>
+              <circle pathLength="1" cx="12" cy="13" r="3.75"/>
+              <path pathLength="1" d="M17.75 9.5h.5"/>
+            </svg>
+            </span>
+            <h3>Photography</h3>
+          </div>
+          <p class="skill-row__desc">Capturing everyday moments and small details, then editing in Photoshop and Lightroom to bring out the mood.</p>
+          <ul class="skill-row__tags"><li>Photoshop</li><li>Lightroom</li></ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section contact" id="contact" data-theme="light">
+    <div class="container">
+      <p class="kicker" data-scramble>04 — Contact</p>
+      <h2 class="contact__title">
+        <span class="line"><span class="line__in" data-split>Let's build</span></span>
+        <span class="line"><span class="line__in"><em class="it outline" data-split>something.</em></span></span>
+      </h2>
+      <button class="contact__mail" id="copyMail" data-cursor="Copy" data-magnetic>
+        <span class="contact__mail-text">khuukhoidanh@gmail.com</span>
+        <span class="contact__mail-hint" id="copyHint">Click to copy</span>
+      </button>
+
+      <ul class="socials">
+        <li data-reveal><a href="https://github.com/khuukhoidanh" target="_blank" rel="noopener noreferrer"><img src="img/github.svg" alt=""><span>GitHub</span><i>↗</i></a></li>
+        <li data-reveal><a href="https://www.facebook.com/khuukhoidanh" target="_blank" rel="noopener noreferrer"><img src="img/facebook.svg" alt=""><span>Facebook</span><i>↗</i></a></li>
+        <li data-reveal><a href="https://www.instagram.com/_kuh.kdanh_" target="_blank" rel="noopener noreferrer"><img src="img/ig.svg" alt=""><span>Instagram</span><i>↗</i></a></li>
+        <li data-reveal><a href="https://www.locket.cam/khuukhoidanh" target="_blank" rel="noopener noreferrer"><img src="img/locket.svg" alt=""><span>Locket</span><i>↗</i></a></li>
+        <li data-reveal><a href="mailto:khuukhoidanh@gmail.com"><img src="img/gmail.svg" alt=""><span>Gmail</span><i>↗</i></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__in">
+    <span>© <span id="year">2026</span> Danh · Frontend Developer &amp; UI-Minded Builder @ Althea Room</span>
+    <span>Design with intent. Build with momentum.</span>
+    <a href="#top" class="footer__top" data-magnetic>Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
