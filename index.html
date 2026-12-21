@@ -1,140 +1,324 @@
-<!-- ENGLISH VERSION PAGE -->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="img/icon.svg">
-  <link rel="stylesheet" href="css/style.css">
-  <title>KhuuKhoiDanh | Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="img/icon.svg">
+<title>Danh — Frontend Developer & UI-Minded Builder</title>
+<meta name="description" content="Frontend Developer & UI-Minded Builder @ Althea Room. Multimedia Design student in Taiwan crafting clean interfaces and AI-powered products.">
+<meta name="theme-color" content="#08080c">
+<link rel="stylesheet" href="css/main.css">
+<script>
+  document.documentElement.classList.add('js');
+  // Always open at the top: no scroll restore on reload, no jumping to #section links
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+</script>
 </head>
 <body>
-  <!-- NAVIGATION -->
-  <nav class="navigation">
-    <a href="#top" class="nav_left">KhuuKhoiDanh's Portfolio
-    </a>
-    <p id="nav_comment">"Recommend open on Safari / Google"</p>
-    <button class="nav_toggle" aria-label="Menu">☰</button>
-    <div class="nav_right">
-      <a href="#aboutme" class="nav_pages">About Me</a>
-      <a href="#whaticando" class="nav_pages">What I Can Do</a>
-      <a href="#contact" class="nav_pages">Contact</a>
-      <a href="qr.html" class="nav_button">QR CODE</a>
-    </div>
+
+<!-- Preloader -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__count"><span id="loaderCount">0</span>%</span>
+  </div>
+  <div class="loader__bar"><span></span></div>
+</div>
+
+<div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<!-- Navigation -->
+<header class="nav" id="nav">
+  <nav class="nav__links" aria-label="Main">
+    <span class="nav__pill" aria-hidden="true"></span>
+    <a href="#top">Home</a>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
   </nav>
+  <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
 
-  <!-- HOME -->
-  <section class="home">
-    <div class="homeleft">
-      <h1>I'm Danh</h1>
-      <h4>An Aspiring Website Developer</h4>
-      <p>A Vietnamese Student Studying MultiMedia Design in Taiwan</p>
-      <div id="home_btn">
-        <a class="aboutme_btn" href="#aboutme">About me ></a>
-        <a href="#contact" class="contact_btn">Contact me</a>
-      </div>
-    </div>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu__links" aria-label="Mobile">
+    <a href="#about"><span>01</span>About</a>
+    <a href="#work"><span>02</span>Work</a>
+    <a href="#skills"><span>03</span>Skills</a>
+    <a href="#contact"><span>04</span>Contact</a>
+  </nav>
+  <p class="menu__foot">khuukhoidanh@gmail.com</p>
+</div>
 
-    <div class="homeright">
-      <img src="img/khuukhoidanh_portrait.svg" alt="">
-    </div>
-  </section>
+<main id="top">
 
-  <!-- ABOUT ME -->
-  <section id="aboutme" class="aboutme">
-    <h1>About Me</h1>
-    <div class="comments">
-      <div class="comment">「I’m Danh, a Vietnamese student studying multimedia design in Taiwan. I’m passionate about turning creative ideas into digital experiences, and I’m always learning something new along the way.」</div>
-      <img src="img/aboutme.png" alt="">
-      <div class="comment">「I’m working in photography, front-end development, and UI/UX design. I enjoy capturing moments through my lens, then building clean, easy-to-use websites that feel simple and look professional.」</div>
-    </div>
-  </section>
-
-  <!-- WHAT I CAN DO -->
-  <section id="whaticando" class="whaticando">
-    <h1>What I Can Do ?</h1><!-- Title  -->
-
-    <div class="infors"> <!-- Boxed all the card -->
-      <div class="infor">
-        <h3>Front-end Development</h3> 
-        <p>I build clean, responsive websites with HTML, CSS, and JavaScript. I enjoy turning a design into a page that loads fast and works smoothly on any screen.</p>
-        <div class="tags">
-          <p class="tag">HTML</p>
-          <p class="tag">CSS</p>
-          <p class="tag">Javascript</p>
-          <p class="tag">Python</p>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <p class="eyebrow" data-hero><span class="dot"></span> Vietnam → Taiwan · Multimedia Design Student</p>
+        <h1 class="hero__title">
+          <span class="line"><span class="line__in" data-split>Hi, I'm</span></span>
+          <span class="line"><span class="line__in"><em class="it outline" data-split>Danh.</em></span></span>
+        </h1>
+        <p class="hero__role" data-hero>
+          Frontend Developer &amp; UI-Minded Builder
+          <span class="rotator" aria-label="crafting interfaces, building AI products, vibe coding, shooting photos">
+            <span class="rotator__track">
+              <span>crafting clean interfaces</span>
+              <span>building AI-powered products</span>
+              <span>vibe coding @ Althea Room</span>
+              <span>capturing moments in photos</span>
+              <span>crafting clean interfaces</span>
+            </span>
+          </span>
+        </p>
+        <div class="hero__cta" data-hero>
+          <a class="btn btn--primary" href="#work" data-magnetic><span>See my work</span><i>↓</i></a>
+          <a class="btn" href="https://github.com/khuukhoidanh" target="_blank" rel="noopener noreferrer" data-magnetic><span>GitHub</span><i>↗</i></a>
         </div>
       </div>
-      <div class="infor">
-        <h3>Photography</h3>
-        <p>I capture everyday moments and small details that are easy to overlook. Then I edit them in Photoshop and Lightroom to bring out the mood and keep the colors natural.</p>
-        <div class="tags">
-          <p class="tag">Photoshop</p>
-          <p class="tag">Lightroom</p>
+
+      <div class="hero__media">
+        <div class="portrait" data-color-reveal>
+          <div class="photo">
+            <img src="img/khuukhoidanh_portrait.svg" alt="Portrait of Danh" class="photo__img bw">
+            <img src="img/khuukhoidanh_portrait.svg" alt="" aria-hidden="true" class="photo__img color">
+          </div>
         </div>
-      </div>
-      <div class="infor">
-        <h3>UI / UX Design</h3>
-        <p>I design simple layouts that are easy to use and easy to understand. I start with the user’s needs, sketch the structure in Figma, then refine the details until everything feels clear.</p>
-        <div class="tags">
-          <p class="tag">Figma</p>
-        </div>
+        <div class="float float--a">Vibe Coder</div>
+        <div class="float float--b">Multimedia Design</div>
+        <div class="float float--c">Frontend Dev</div>
+        <div class="float float--d">UI / UX</div>
+        <div class="float float--e">Photographer</div>
+        <div class="float float--f">AI Builder</div>
       </div>
     </div>
-    <a href="#contact">Contact ></a>
+
+    <div class="container hero__bottom" data-hero>
+      <span>Currently @ Althea Room</span>
+      <span class="hero__scroll">Scroll <i></i></span>
+      <span>Based in Taiwan · <b id="clock">--:--</b></span>
+    </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="contact">
-    <h1>Connect With Me</h1>
-    <div class="contact_container">
-      <div class="contact_left">
-      <div class="form">
-        <h3>Contact Me</h3>
-        <p> ( Not working )</p>
-        <input type="text" placeholder="Name">
-        <input type="email" placeholder="Email">
-        <input type="text" placeholder="Message">
-        <a id="send_btn" href="">Send</a>
+  <!-- Marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" data-skew>
+      <div class="marquee__group">
+        <span>JavaScript</span><b>✦</b><span>HTML</span><b>✦</b><span>CSS</span><b>✦</b><span>Android</span><b>✦</b><span>AI Tools</span><b>✦</b><span>UI / UX</span><b>✦</b><span>Figma</span><b>✦</b><span>Photography</span><b>✦</b>
+      </div>
+      <div class="marquee__group">
+        <span>JavaScript</span><b>✦</b><span>HTML</span><b>✦</b><span>CSS</span><b>✦</b><span>Android</span><b>✦</b><span>AI Tools</span><b>✦</b><span>UI / UX</span><b>✦</b><span>Figma</span><b>✦</b><span>Photography</span><b>✦</b>
       </div>
     </div>
-    <div class="contact_right">
-      <h3>My Social Media</h3>
-      <div class="socialmedia">
-        <a href="https://www.facebook.com/khuukhoidanh"
-          target="_blank"
-          rel="noopener noreferrer">
-          <img src="img/facebook.svg" alt="Facebook">
-        </a>
-
-        <a href="https://www.instagram.com/_kuh.kdanh_"
-          target="_blank"
-          rel="noopener noreferrer">
-          <img src="img/ig.svg" alt="Instagram">
-        </a>
-
-        <a href="https://www.locket.cam/khuukhoidanh"
-          target="_blank"
-          rel="noopener noreferrer">
-          <img src="img/locket.svg" alt="Locket">
-        </a>
-
-        <a href="mailto:khuukhoidanh@gmai.com"
-          target="_blank"
-          rel="noopener noreferrer">
-          <img src="img/gmail.svg" alt="Gmail">
-        </a>
+  </div>
+  <!-- Marquee (outlined, opposite direction) -->
+  <div class="marquee marquee--alt" aria-hidden="true">
+    <div class="marquee__track" data-skew>
+      <div class="marquee__group">
+        <span>JavaScript</span><b>✦</b><span>HTML</span><b>✦</b><span>CSS</span><b>✦</b><span>Android</span><b>✦</b><span>AI Tools</span><b>✦</b><span>UI / UX</span><b>✦</b><span>Figma</span><b>✦</b><span>Photography</span><b>✦</b>
+      </div>
+      <div class="marquee__group">
+        <span>JavaScript</span><b>✦</b><span>HTML</span><b>✦</b><span>CSS</span><b>✦</b><span>Android</span><b>✦</b><span>AI Tools</span><b>✦</b><span>UI / UX</span><b>✦</b><span>Figma</span><b>✦</b><span>Photography</span><b>✦</b>
       </div>
     </div>
+  </div>
+
+  <!-- About -->
+  <section class="section about" id="about" data-theme="light">
+    <div class="container">
+
+      <header class="about__head">
+        <div class="about__label">
+          <p class="kicker" data-scramble>01 — About</p>
+        </div>
+        <h2 class="about__statement" data-words>
+          Design with intent. Build with momentum. I turn creative ideas into clean, simple digital experiences.
+        </h2>
+      </header>
+
+      <div class="about__body">
+        <div class="about__media">
+          <figure class="about__photo" data-color-reveal>
+            <div class="photo">
+              <img src="img/aboutme.png" alt="Danh" loading="lazy" class="photo__img bw">
+              <img src="img/aboutme.png" alt="" aria-hidden="true" loading="lazy" class="photo__img color">
+            </div>
+          </figure>
+          <figcaption class="about__caption"><span>Khưu Khởi Danh</span><span>Hover to see colour</span></figcaption>
+        </div>
+
+        <div class="about__content">
+          <div class="about__text">
+            <p class="about__lead" data-reveal>
+              I'm Danh, a Vietnamese high school student studying Multimedia Design in Taiwan. Outside school, I work as a developer and vibe coder at <strong>Althea Room</strong>.
+            </p>
+            <p data-reveal>
+              I work across front-end development, UI/UX design and photography: capturing moments through my lens, then building clean, easy-to-use websites that feel simple and look professional.
+            </p>
+          </div>
+
+          <blockquote class="about__quote" data-reveal>
+            <p>“I'm passionate about turning creative ideas into digital experiences, and I'm always learning something new along the way.”</p>
+          </blockquote>
+
+          <dl class="facts">
+            <div data-reveal><dt>From</dt><dd>Vietnam</dd></div>
+            <div data-reveal><dt>Based in</dt><dd>Taiwan</dd></div>
+            <div data-reveal><dt>Studying</dt><dd>Multimedia Design</dd></div>
+            <div data-reveal><dt>Currently</dt><dd>Developer @ Althea Room</dd></div>
+            <div data-reveal><dt>Workflow</dt><dd>AI-assisted</dd></div>
+          </dl>
+
+          <div class="about__cta" data-reveal>
+            <a class="btn btn--primary" href="#contact" data-magnetic><span>Get in touch</span><i>→</i></a>
+            <a class="btn" href="#work" data-magnetic><span>Current work</span><i>↓</i></a>
+          </div>
+        </div>
+      </div>
+
     </div>
-    
-    
   </section>
 
-  <!-- LOAD JQUERY -->
-  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
-  <script src="jquery.js?v=3"></script>
+  <!-- Work -->
+  <section class="section work" id="work">
+    <div class="container">
+      <div class="work__card" data-cursor="Althea Room">
+        <div class="work__head">
+          <p class="kicker" data-scramble>02 — Current Work</p>
+          <span class="status"><span class="dot"></span> Active</span>
+        </div>
+        <h2 class="work__title"><span data-split>Althea</span> <em class="it" data-split>Room</em></h2>
+        <p class="work__role">Developer / Vibe Coder (outside school): building and polishing product experiences across web and Android.</p>
+        <ol class="work__list">
+          <li><span>01</span>Building web &amp; Android product experiences</li>
+          <li><span>02</span>Turning design ideas into clean, usable interfaces</li>
+          <li><span>03</span>AI-assisted workflows to prototype &amp; ship faster</li>
+          <li><span>04</span>Learning how frontend, backend &amp; product connect</li>
+        </ol>
+        <a class="btn btn--primary" href="https://althearoom.com" target="_blank" rel="noopener noreferrer" data-magnetic><span>Visit Althea Room</span><i>↗</i></a>
+      </div>
+    </div>
+  </section>
 
+  <!-- Skills -->
+  <section class="section skills" id="skills">
+    <div class="container">
+      <header class="skills__head">
+        <div>
+          <p class="kicker" data-scramble>03 — Skills</p>
+          <h2 class="h2">What I <em class="it">can do</em><sup class="skills__count">(04)</sup></h2>
+        </div>
+        <p class="skills__intro" data-reveal>Four disciplines I combine to take an idea from a first sketch to a working product.</p>
+      </header>
+
+      <ol class="skill-list">
+        <li class="skill-row">
+          <span class="skill-row__no">01</span>
+          <div class="skill-row__title">
+            <span class="skill-row__icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect pathLength="1" x="2.5" y="4" width="19" height="16" rx="2.5"/>
+              <path pathLength="1" d="M2.5 8.5h19"/>
+              <path pathLength="1" d="M10 12l-2.75 2.5L10 17"/>
+              <path pathLength="1" d="M14 12l2.75 2.5L14 17"/>
+            </svg>
+            </span>
+            <h3>Front-End Development</h3>
+          </div>
+          <p class="skill-row__desc">I build clean, responsive websites with HTML, CSS and JavaScript: fast-loading pages that work smoothly on any screen.</p>
+          <ul class="skill-row__tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li></ul>
+        </li>
+        <li class="skill-row">
+          <span class="skill-row__no">02</span>
+          <div class="skill-row__title">
+            <span class="skill-row__icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect pathLength="1" x="5.5" y="2.5" width="13" height="19" rx="2.75"/>
+              <path pathLength="1" d="M10.25 18.5h3.5"/>
+              <path pathLength="1" d="M12 6.5l1.05 2.45 2.45 1.05-2.45 1.05L12 13.5l-1.05-2.45L8.5 10l2.45-1.05z"/>
+            </svg>
+            </span>
+            <h3>Android &amp; AI Products</h3>
+          </div>
+          <p class="skill-row__desc">Exploring Android product experiences and AI-powered workflows. Prototype fast, iterate faster, ship often.</p>
+          <ul class="skill-row__tags"><li>Android</li><li>AI Tools</li><li>Vibe Coding</li></ul>
+        </li>
+        <li class="skill-row">
+          <span class="skill-row__no">03</span>
+          <div class="skill-row__title">
+            <span class="skill-row__icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect pathLength="1" x="2.5" y="2.5" width="8" height="8" rx="1.5"/>
+              <rect pathLength="1" x="13.5" y="2.5" width="8" height="5" rx="1.5"/>
+              <rect pathLength="1" x="13.5" y="10.5" width="8" height="11" rx="1.5"/>
+              <rect pathLength="1" x="2.5" y="13.5" width="8" height="8" rx="1.5"/>
+            </svg>
+            </span>
+            <h3>UI / UX Design</h3>
+          </div>
+          <p class="skill-row__desc">Simple layouts that are easy to use and understand: starting from user needs, sketching in Figma, refining every detail.</p>
+          <ul class="skill-row__tags"><li>Figma</li><li>UI Design</li></ul>
+        </li>
+        <li class="skill-row">
+          <span class="skill-row__no">04</span>
+          <div class="skill-row__title">
+            <span class="skill-row__icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path pathLength="1" d="M2.5 8.75A2.25 2.25 0 0 1 4.75 6.5h2.1L8.5 4h7l1.65 2.5h2.1a2.25 2.25 0 0 1 2.25 2.25v9a2.25 2.25 0 0 1-2.25 2.25H4.75A2.25 2.25 0 0 1 2.5 17.75z"/>
+              <circle pathLength="1" cx="12" cy="13" r="3.75"/>
+              <path pathLength="1" d="M17.75 9.5h.5"/>
+            </svg>
+            </span>
+            <h3>Photography</h3>
+          </div>
+          <p class="skill-row__desc">Capturing everyday moments and small details, then editing in Photoshop and Lightroom to bring out the mood.</p>
+          <ul class="skill-row__tags"><li>Photoshop</li><li>Lightroom</li></ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section contact" id="contact" data-theme="light">
+    <div class="container">
+      <p class="kicker" data-scramble>04 — Contact</p>
+      <h2 class="contact__title">
+        <span class="line"><span class="line__in" data-split>Let's build</span></span>
+        <span class="line"><span class="line__in"><em class="it outline" data-split>something.</em></span></span>
+      </h2>
+      <button class="contact__mail" id="copyMail" data-cursor="Copy" data-magnetic>
+        <span class="contact__mail-text">khuukhoidanh@gmail.com</span>
+        <span class="contact__mail-hint" id="copyHint">Click to copy</span>
+      </button>
+
+      <ul class="socials">
+        <li data-reveal><a href="https://github.com/khuukhoidanh" target="_blank" rel="noopener noreferrer"><img src="img/github.svg" alt=""><span>GitHub</span><i>↗</i></a></li>
+        <li data-reveal><a href="https://www.facebook.com/khuukhoidanh" target="_blank" rel="noopener noreferrer"><img src="img/facebook.svg" alt=""><span>Facebook</span><i>↗</i></a></li>
+        <li data-reveal><a href="https://www.instagram.com/_kuh.kdanh_" target="_blank" rel="noopener noreferrer"><img src="img/ig.svg" alt=""><span>Instagram</span><i>↗</i></a></li>
+        <li data-reveal><a href="https://www.locket.cam/khuukhoidanh" target="_blank" rel="noopener noreferrer"><img src="img/locket.svg" alt=""><span>Locket</span><i>↗</i></a></li>
+        <li data-reveal><a href="mailto:khuukhoidanh@gmail.com"><img src="img/gmail.svg" alt=""><span>Gmail</span><i>↗</i></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__in">
+    <span>© <span id="year">2026</span> Danh · Frontend Developer &amp; UI-Minded Builder @ Althea Room</span>
+    <span>Design with intent. Build with momentum.</span>
+    <a href="#top" class="footer__top" data-magnetic>Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
